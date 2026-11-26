@@ -257,6 +257,52 @@ footer p,footer a { color:#8994ae; font-size:12px; }
   .price { font-size:47px; }
   .dashboard-inner { padding:22px; }
 }
+
+/* REAL APPLICATION SCREENSHOT GALLERY */
+.gallery-section{background:#0c1121;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.gallery-card{background:linear-gradient(145deg,#151d34,#101629);border:1px solid var(--border);border-radius:17px;overflow:hidden;transition:.25s}
+.gallery-card:hover{transform:translateY(-5px);border-color:#8975ff}
+.gallery-card img{display:block;width:100%;height:auto;background:#080b18}
+.gallery-caption{padding:18px 20px 20px}
+.gallery-caption h3{font-size:16px;margin-bottom:6px}
+.gallery-caption p{color:var(--muted);font-size:12px}
+@media(max-width:700px){.gallery-grid{grid-template-columns:1fr}}
+
+
+/* PHONEPE PAYMENT DETAILS */
+.payment-details {
+  margin:28px auto 0;
+  max-width:550px;
+  padding:24px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:#0c1224;
+  text-align:center;
+}
+.payment-details h3 {font-size:18px;margin-bottom:8px}
+.payment-details p {color:var(--muted);font-size:13px}
+.payment-qr {
+  display:block;
+  width:min(100%,310px);
+  height:auto;
+  margin:20px auto 14px;
+  border:8px solid #fff;
+  border-radius:10px;
+  background:#fff;
+}
+.payment-phone {
+  display:inline-block;
+  margin-top:8px;
+  padding:9px 16px;
+  border:1px solid #7568ff88;
+  border-radius:9px;
+  color:#fff;
+  font-weight:800;
+  letter-spacing:.4px;
+}
+.payment-note {font-size:11px!important;margin-top:12px}
+
 </style>
 </head>
 
@@ -274,6 +320,7 @@ footer p,footer a { color:#8994ae; font-size:12px; }
         <a href="#home">Home</a>
         <a href="#features">Features</a>
         <a href="#languages">Languages</a>
+         <a href="#gallery">Gallery</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -441,6 +488,42 @@ footer p,footer a { color:#8994ae; font-size:12px; }
   </div>
 </section>
 
+
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Inside <span class="gradient-text">Your Creative Studio</span></h2>
+      <p>Explore real screenshots from YouTube Video Generator Studio.</p>
+    </div>
+    <div class="gallery-grid">
+      <article class="gallery-card">
+        <img src="01-main-dashboard.webp" alt="Main application dashboard" loading="lazy">
+        <div class="gallery-caption"><h3>Main Application Dashboard</h3><p>Your central workspace for multilingual video creation.</p></div>
+      </article>
+      <article class="gallery-card">
+        <img src="02-narration-audio-podcast.webp" alt="Narration and podcast settings" loading="lazy">
+        <div class="gallery-caption"><h3>Narration &amp; Podcast Studio</h3><p>Configure narration voices, music, sound effects and podcast hosts.</p></div>
+      </article>
+      <article class="gallery-card">
+        <img src="03-language-outputs.webp" alt="Multilingual video output settings" loading="lazy">
+        <div class="gallery-caption"><h3>Six-Language Outputs</h3><p>Configure language-specific narration and video exports.</p></div>
+      </article>
+      <article class="gallery-card">
+        <img src="04-ai-story-image-studio.webp" alt="AI Story Image Studio" loading="lazy">
+        <div class="gallery-caption"><h3>AI Story Image Studio</h3><p>Analyse stories and plan scenes and character references.</p></div>
+      </article>
+      <article class="gallery-card">
+        <img src="05-ai-image-settings.webp" alt="AI image generation settings" loading="lazy">
+        <div class="gallery-caption"><h3>AI Image Generation Settings</h3><p>Configure image providers, scene counts and visual settings.</p></div>
+      </article>
+      <article class="gallery-card">
+        <img src="06-universal-auto-video-editor.webp" alt="Universal AI Auto Video Editor" loading="lazy">
+        <div class="gallery-caption"><h3>Universal AI Auto Video Editor</h3><p>Build video timelines using narration and visual assets.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="workflow">
   <div class="container">
     <div class="section-heading">
@@ -481,7 +564,15 @@ footer p,footer a { color:#8994ae; font-size:12px; }
       <a class="btn btn-primary" href="mailto:creativeorbitglobal@gmail.com?subject=YouTube%20Video%20Generator%20Studio%20-%20Purchase%20Enquiry">
         Enquire & Purchase →
       </a>
-      <p class="price-footnote">Payment details will be shared privately after your purchase enquiry.</p>
+      <div class="payment-details">
+        <h3>Pay with PhonePe</h3>
+        <p>Scan the QR code below using the PhonePe app.</p>
+        <img class="payment-qr" src="phonepe-qr.webp" alt="PhonePe payment QR code" loading="lazy">
+        <p>PhonePe / UPI contact number</p>
+        <div class="payment-phone">9986618751</div>
+        <p class="payment-note">Please verify the recipient name and amount in your payment app before confirming. Contact us by email after payment and share your transaction reference.</p>
+      </div>
+      <p class="price-footnote">For purchase assistance: creativeorbitglobal@gmail.com</p>
     </div>
   </div>
 </section>
@@ -519,6 +610,10 @@ footer p,footer a { color:#8994ae; font-size:12px; }
         <p>No. The software provides content creation tools. Views, subscribers, monetisation approval and earnings depend on your content, audience and YouTube policies.</p>
       </details>
       <details>
+        <summary>How can I contact you for purchase support?</summary>
+        <p>Email: creativeorbitglobal@gmail.com<br>PhonePe / UPI contact number: 9986618751.</p>
+      </details>
+      <details>
         <summary>How do I receive the software after payment?</summary>
         <p>Contact us by email. After payment verification, we will provide the installer, licence key and user guide.</p>
       </details>
@@ -543,6 +638,7 @@ footer p,footer a { color:#8994ae; font-size:12px; }
     </div>
     <div class="footer-links">
       <a href="#features">Features</a>
+      <a href="#gallery">Gallery</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
       <a href="mailto:creativeorbitglobal@gmail.com">Support</a>
