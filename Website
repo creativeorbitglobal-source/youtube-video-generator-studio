@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="YouTube Video Generator Studio - A powerful Windows desktop video creation toolkit supporting six languages, AI story images, narration, podcasts and Shorts.">
+<title>YouTube Video Generator Studio | Create Without Limits</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#080b18;
+  --panel:#11172a;
+  --panel2:#151d34;
+  --text:#f4f6ff;
+  --muted:#a4aec7;
+  --blue:#5487ff;
+  --purple:#9b65ff;
+  --border:rgba(255,255,255,.09);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+a { color:inherit; text-decoration:none; }
+button { font:inherit; }
+.container { width:min(1160px,92%); margin:auto; }
+.gradient-text {
+  background:linear-gradient(100deg,#69a5ff,#bd7aff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(8,11,24,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+nav {
+  min-height:76px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.logo { display:flex; align-items:center; gap:11px; font-weight:800; font-size:16px; }
+.logo-icon {
+  width:40px;height:40px;border-radius:13px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#477fff,#a45eff);
+  font-size:19px;
+  box-shadow:0 5px 25px #6955ff55;
+}
+.nav-links { display:flex; align-items:center; gap:27px; color:var(--muted); font-size:13px; }
+.nav-links a:hover { color:white; }
+.nav-cta,.btn {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:12px 21px; border-radius:10px;
+  font-weight:700; font-size:13px;
+  transition:.25s; cursor:pointer;
+}
+.nav-cta,.btn-primary {
+  color:white;
+  background:linear-gradient(110deg,#477fff,#945cff);
+  box-shadow:0 8px 30px #6955ff35;
+}
+.btn:hover,.nav-cta:hover { transform:translateY(-3px); box-shadow:0 10px 35px #6955ff55; }
+.btn-outline { border:1px solid #6578a9; color:white; }
+.menu-btn { display:none; background:none; border:0; color:white; font-size:27px; cursor:pointer; }
+
+.hero {
+  position:relative;
+  padding:105px 0 95px;
+  text-align:center;
+  overflow:hidden;
+}
+.hero:before {
+  content:""; position:absolute; width:600px;height:600px;
+  background:#5645ff25; filter:blur(110px); border-radius:50%;
+  top:-270px; left:50%; transform:translateX(-50%);
+}
+.hero-content { position:relative; max-width:900px; margin:auto; }
+.eyebrow {
+  display:inline-block;
+  padding:7px 15px;
+  border:1px solid #8066ff55;
+  background:#715bff12;
+  color:#c2adff;
+  border-radius:50px;
+  font-size:12px;font-weight:700;
+  margin-bottom:25px;
+}
+h1 { font-size:clamp(39px,7vw,72px); line-height:1.1; letter-spacing:-3px; font-weight:900; }
+.hero p { color:var(--muted); max-width:700px; margin:25px auto 30px; font-size:17px; }
+.hero-actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+.hero-note { margin-top:23px; color:#8290ae; font-size:12px; }
+
+.dashboard {
+  margin:65px auto 0;
+  max-width:900px;
+  border:1px solid #6479ba55;
+  border-radius:18px;
+  padding:10px;
+  background:linear-gradient(135deg,#17213d,#0e1428);
+  box-shadow:0 25px 100px #0009;
+}
+.dashboard-inner {
+  min-height:260px;
+  border-radius:12px;
+  background:
+    radial-gradient(ellipse at 75% 20%,#754bca55,transparent 42%),
+    radial-gradient(ellipse at 20% 90%,#316ac855,transparent 40%),
+    #10172a;
+  padding:32px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:25px;
+  align-items:center;
+  text-align:left;
+}
+.mock-title { font-size:24px; font-weight:800; margin-bottom:12px; }
+.mock-sub { color:var(--muted); font-size:13px; }
+.mock-pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+.mock-pills span {
+  background:#ffffff12; border:1px solid #ffffff17;
+  padding:7px 11px; border-radius:8px; font-size:11px;
+}
+.mock-screen {
+  min-height:185px; border-radius:13px; padding:18px;
+  background:#090f20; border:1px solid #7587bd44;
+}
+.screen-top { display:flex; gap:5px; margin-bottom:18px; }
+.screen-top i { width:8px;height:8px;border-radius:50%;background:#7785aa; }
+.screen-line { height:10px; background:#293859; border-radius:10px; margin:12px 0; }
+.screen-line:nth-child(2) { width:80%; }
+.screen-line:nth-child(3) { width:55%; }
+.screen-boxes { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:20px; }
+.screen-box { height:55px; border-radius:8px; background:linear-gradient(135deg,#426fcb,#8b56d4); opacity:.8; }
+
+section { padding:85px 0; }
+.section-heading { text-align:center; max-width:730px; margin:0 auto 48px; }
+.section-heading h2 { font-size:clamp(28px,4vw,42px); letter-spacing:-1.3px; line-height:1.2; }
+.section-heading p { color:var(--muted); margin-top:15px; font-size:14px; }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; margin-top:55px; }
+.stat { text-align:center; padding:20px; border:1px solid var(--border); border-radius:14px; background:#ffffff05; }
+.stat strong { display:block; font-size:25px; color:#9e9aff; }
+.stat span { color:var(--muted); font-size:12px; }
+
+.languages { background:#0c1121; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.language-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:13px; }
+.language {
+  padding:22px 8px; text-align:center; border:1px solid var(--border);
+  border-radius:13px; background:#ffffff05;
+  font-weight:700; font-size:14px;
+}
+.language span { display:block; color:var(--muted); font-size:11px; font-weight:400; margin-top:5px; }
+
+.features-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:19px; }
+.feature-card {
+  background:linear-gradient(145deg,#151d34,#101629);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:28px;
+  transition:.25s;
+}
+.feature-card:hover { transform:translateY(-5px); border-color:#796aff77; }
+.feature-icon {
+  width:49px;height:49px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#477fff33,#a15dff33);
+  border:1px solid #8976ff44;border-radius:13px;font-size:22px;
+  margin-bottom:20px;
+}
+.feature-card h3 { font-size:19px; margin-bottom:10px; }
+.feature-card p { color:var(--muted); font-size:13px; }
+.feature-card ul { list-style:none; margin-top:17px; }
+.feature-card li { color:#c6cee2; font-size:12px; margin:8px 0; }
+.feature-card li:before { content:"✓"; color:#8f8bff; margin-right:9px; font-weight:800; }
+
+.workflow { background:#0c1121; border-block:1px solid var(--border); }
+.steps { display:grid; grid-template-columns:repeat(4,1fr); gap:17px; }
+.step { padding:23px; border:1px solid var(--border); border-radius:15px; background:#ffffff05; }
+.step-number { color:#9f8aff; font-size:12px; font-weight:800; }
+.step h3 { font-size:15px; margin:13px 0 7px; }
+.step p { color:var(--muted); font-size:12px; }
+
+.pricing-card {
+  max-width:550px; margin:auto; text-align:center;
+  background:linear-gradient(145deg,#182342,#11172a);
+  border:1px solid #8271ff77;
+  border-radius:22px; padding:40px;
+  box-shadow:0 25px 90px #5341ff1c;
+}
+.price-label { color:#b8a7ff; font-size:13px; font-weight:700; }
+.price { font-size:57px; font-weight:900; letter-spacing:-2px; margin:8px 0; }
+.price small { font-size:14px; color:var(--muted); font-weight:500; letter-spacing:0; }
+.price-desc { color:var(--muted); font-size:13px; }
+.price-features { text-align:left; list-style:none; margin:25px 0; }
+.price-features li { padding:10px 0; border-bottom:1px solid var(--border); font-size:13px; }
+.price-features li:before { content:"✓"; color:#9c8bff; font-weight:800; margin-right:11px; }
+.pricing-card .btn { width:100%; }
+.price-footnote { color:#8995af; font-size:11px; margin-top:18px; }
+
+.faq-list { max-width:800px; margin:auto; }
+details { border-bottom:1px solid var(--border); padding:20px 4px; }
+summary { cursor:pointer; font-size:14px; font-weight:700; }
+details p { color:var(--muted); font-size:13px; padding-top:13px; }
+
+.cta {
+  text-align:center;
+  background:
+    radial-gradient(ellipse at 50% 100%,#7049cf40,transparent 60%),
+    #10172b;
+  border-block:1px solid var(--border);
+}
+.cta h2 { font-size:clamp(29px,5vw,44px); }
+.cta p { color:var(--muted); margin:15px auto 25px; max-width:620px; font-size:14px; }
+
+footer { padding:38px 0; background:#070a14; }
+.footer-content { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+footer p,footer a { color:#8994ae; font-size:12px; }
+.footer-links { display:flex; gap:20px; flex-wrap:wrap; }
+
+@media(max-width:800px) {
+  .nav-links {
+    display:none; position:absolute; top:76px; left:0; right:0;
+    background:#101629; padding:25px; flex-direction:column;
+    border-bottom:1px solid var(--border);
+  }
+  .nav-links.open { display:flex; }
+  .menu-btn { display:block; }
+  .nav-cta { display:none; }
+  .dashboard-inner { grid-template-columns:1fr; }
+  .language-grid { grid-template-columns:repeat(3,1fr); }
+  .steps { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:560px) {
+  .hero { padding:75px 0 65px; }
+  h1 { letter-spacing:-1.8px; }
+  section { padding:65px 0; }
+  .features-grid { grid-template-columns:1fr; }
+  .steps { grid-template-columns:1fr; }
+  .stats { grid-template-columns:1fr; }
+  .language-grid { grid-template-columns:repeat(2,1fr); }
+  .pricing-card { padding:27px 20px; }
+  .price { font-size:47px; }
+  .dashboard-inner { padding:22px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo">
+        <span class="logo-icon">▶</span>
+        <span>YouTube Video<br>Generator Studio</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#languages">Languages</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <a class="nav-cta" href="#pricing">Get Started ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <span class="eyebrow">✦ YOUR CREATIVE VIDEO PRODUCTION STUDIO</span>
+
+    <h1>Create Better Videos.<br><span class="gradient-text">Tell Bigger Stories.</span></h1>
+
+    <p>
+      A powerful Windows desktop toolkit for narration-based videos,
+      AI story visuals, podcasts and YouTube Shorts.
+      Create content in six languages with one creative workspace.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#features" class="btn btn-primary">Explore Features →</a>
+      <a href="#pricing" class="btn btn-outline">View Lifetime Price</a>
+    </div>
+
+    <div class="hero-note">Windows Desktop Application · Six Languages · Lifetime Licence Option</div>
+
+    <div class="dashboard">
+      <div class="dashboard-inner">
+        <div>
+          <div class="mock-title">Your Ideas.<br><span class="gradient-text">Your Stories.</span></div>
+          <p class="mock-sub">Bring narration, visuals, music and editing together in one workflow.</p>
+          <div class="mock-pills">
+            <span>🎙 Narration</span><span>🎨 AI Images</span>
+            <span>🎬 Video Editor</span><span>🎧 Audio</span>
+          </div>
+        </div>
+        <div class="mock-screen">
+          <div class="screen-top"><i></i><i></i><i></i></div>
+          <div class="screen-line"></div>
+          <div class="screen-line"></div>
+          <div class="screen-line"></div>
+          <div class="screen-boxes">
+            <div class="screen-box"></div>
+            <div class="screen-box"></div>
+            <div class="screen-box"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>6</strong><span>Supported Languages</span></div>
+      <div class="stat"><strong>5</strong><span>Creative Workflows</span></div>
+      <div class="stat"><strong>₹1,999</strong><span>Lifetime Licence Price</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="languages" id="languages">
+  <div class="container">
+    <div class="section-heading">
+      <h2>One Studio. <span class="gradient-text">Six Languages.</span></h2>
+      <p>Reach different audiences with multilingual content creation workflows.</p>
+    </div>
+    <div class="language-grid">
+      <div class="language">தமிழ்<span>Tamil</span></div>
+      <div class="language">English<span>English</span></div>
+      <div class="language">తెలుగు<span>Telugu</span></div>
+      <div class="language">हिन्दी<span>Hindi</span></div>
+      <div class="language">ಕನ್ನಡ<span>Kannada</span></div>
+      <div class="language">മലയാളം<span>Malayalam</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Everything for Your <span class="gradient-text">Creative Workflow</span></h2>
+      <p>Explore the tools available inside YouTube Video Generator Studio.</p>
+    </div>
+
+    <div class="features-grid">
+
+      <article class="feature-card">
+        <div class="feature-icon">🎙️</div>
+        <h3>Narration to Video</h3>
+        <p>Turn your own scripts into narrated video projects with configurable voices and audio elements.</p>
+        <ul>
+          <li>Six-language workflow</li>
+          <li>Multiple Tamil voice options</li>
+          <li>Background music and sound effects</li>
+          <li>Full HD 1920 × 1080 output</li>
+          <li>Separate narration audio generation</li>
+        </ul>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h3>AI Story Image Studio</h3>
+        <p>Plan story scenes and create visual assets for your storytelling projects.</p>
+        <ul>
+          <li>AI-assisted story analysis</li>
+          <li>Character reference portraits</li>
+          <li>8–40 scene planning options</li>
+          <li>16:9, 9:16 and 1:1 formats</li>
+          <li>Configurable image providers</li>
+        </ul>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">🎬</div>
+        <h3>Universal AI Auto Video Editor</h3>
+        <p>Build video timelines using narration, stock footage and your own video clips.</p>
+        <ul>
+          <li>Multiple content categories</li>
+          <li>Import narration audio</li>
+          <li>Stock-footage search integrations</li>
+          <li>Manual timeline controls</li>
+          <li>Multi-language export workflow</li>
+        </ul>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>YouTube Shorts Studio</h3>
+        <p>Create vertical video projects designed for short-form content.</p>
+        <ul>
+          <li>Vertical 9:16 format</li>
+          <li>15–180 second duration range</li>
+          <li>Script-based video workflow</li>
+          <li>Configurable narration and audio</li>
+        </ul>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">🎧</div>
+        <h3>Two-Host Podcast Mode</h3>
+        <p>Turn your supplied dialogue into a two-host podcast audio production.</p>
+        <ul>
+          <li>Host A and Host B voice settings</li>
+          <li>Separate host voice configuration</li>
+          <li>Dialogue-based production</li>
+          <li>Audio export</li>
+        </ul>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">🎵</div>
+        <h3>Audio & Sound Design</h3>
+        <p>Enhance your projects with music, effects and custom audio assets.</p>
+        <ul>
+          <li>Procedural background music options</li>
+          <li>Story-matched sound effects</li>
+          <li>Upload your own music and SFX</li>
+          <li>Adjustable audio levels</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="workflow">
+  <div class="container">
+    <div class="section-heading">
+      <h2>A Simple <span class="gradient-text">Creative Workflow</span></h2>
+      <p>Start with your idea and work through the production process.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="step-number">STEP 01</span><h3>Prepare Your Content</h3><p>Write your own script or prepare your narration audio.</p></div>
+      <div class="step"><span class="step-number">STEP 02</span><h3>Configure Your Project</h3><p>Select language, voice, images, music and visual assets.</p></div>
+      <div class="step"><span class="step-number">STEP 03</span><h3>Generate Your Video</h3><p>Use the available creation and editing workflows.</p></div>
+      <div class="step"><span class="step-number">STEP 04</span><h3>Review & Publish</h3><p>Review your finished content before publishing it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Simple Pricing. <span class="gradient-text">Lifetime Access.</span></h2>
+      <p>One-time software purchase with a lifetime licence.</p>
+    </div>
+
+    <div class="pricing-card">
+      <div class="price-label">LIFETIME LICENCE</div>
+      <div class="price">₹1,999 <small>/ one time</small></div>
+      <p class="price-desc">A lifetime licence for your creative workflow.</p>
+
+      <ul class="price-features">
+        <li>Lifetime software licence</li>
+        <li>Activation on up to 2 computers</li>
+        <li>Online licence activation</li>
+        <li>14-day offline grace period</li>
+        <li>Access to the available application features</li>
+        <li>Email and WhatsApp support</li>
+        <li>Installation and user guide</li>
+      </ul>
+
+      <a class="btn btn-primary" href="mailto:creativeorbitglobal@gmail.com?subject=YouTube%20Video%20Generator%20Studio%20-%20Purchase%20Enquiry">
+        Enquire & Purchase →
+      </a>
+      <p class="price-footnote">Payment details will be shared privately after your purchase enquiry.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Frequently Asked <span class="gradient-text">Questions</span></h2>
+      <p>Important information before purchasing the software.</p>
+    </div>
+
+    <div class="faq-list">
+      <details>
+        <summary>Is this a Windows desktop application?</summary>
+        <p>Yes. YouTube Video Generator Studio is a Windows desktop application installed on your computer.</p>
+      </details>
+      <details>
+        <summary>Which languages are supported?</summary>
+        <p>The application supports Tamil, English, Telugu, Hindi, Kannada and Malayalam workflows.</p>
+      </details>
+      <details>
+        <summary>How many computers can I activate?</summary>
+        <p>The lifetime licence supports activation on up to two computers.</p>
+      </details>
+      <details>
+        <summary>Do I need API keys?</summary>
+        <p>Some AI image generation and stock-footage integrations require your own provider credentials. Requirements depend on the feature and provider you choose.</p>
+      </details>
+      <details>
+        <summary>Are third-party API charges included?</summary>
+        <p>No. Third-party services may have separate free-tier limits, quotas, terms or charges. These are not included in the software purchase price.</p>
+      </details>
+      <details>
+        <summary>Does this software guarantee YouTube monetisation?</summary>
+        <p>No. The software provides content creation tools. Views, subscribers, monetisation approval and earnings depend on your content, audience and YouTube policies.</p>
+      </details>
+      <details>
+        <summary>How do I receive the software after payment?</summary>
+        <p>Contact us by email. After payment verification, we will provide the installer, licence key and user guide.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>Ready to Create Your <span class="gradient-text">Next Video?</span></h2>
+    <p>Explore a creative desktop toolkit designed for narration, visuals, podcasts and multilingual video workflows.</p>
+    <a class="btn btn-primary" href="mailto:creativeorbitglobal@gmail.com?subject=YouTube%20Video%20Generator%20Studio%20Enquiry">Contact Us Today →</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <div>
+      <a class="logo" href="#home"><span class="logo-icon">▶</span><span>YouTube Video Generator Studio</span></a>
+      <p style="margin-top:12px;">A creative desktop toolkit for video production.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="mailto:creativeorbitglobal@gmail.com">Support</a>
+    </div>
+  </div>
+  <div class="container" style="border-top:1px solid var(--border);margin-top:28px;padding-top:20px;">
+    <p>© <span id="year"></span> YouTube Video Generator Studio. All rights reserved.</p>
+    <p style="margin-top:8px;">Third-party services are subject to their respective terms and usage limits. No YouTube performance or monetisation results are guaranteed.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
+</script>
+
+</body>
+</html>
